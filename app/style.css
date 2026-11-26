@@ -1,0 +1,146 @@
+/* Japan in Numbers — original design: deep indigo, vermilion accent,
+   warm paper background. System fonts only; nothing loads over the network. */
+:root {
+  --ink: #1c2333;
+  --muted: #5a6376;
+  --paper: #f7f4ee;
+  --card: #ffffff;
+  --indigo: #1f3a93;
+  --indigo-soft: #e4e9f7;
+  --vermilion: #c0392b;
+  --vermilion-soft: #fbe9e6;
+  --line: #ddd6c8;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+}
+a { color: var(--indigo); }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+header.site {
+  background: var(--indigo);
+  color: #fff;
+  padding: 18px 0 0;
+}
+.brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.brand .mark {
+  display: inline-block; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--vermilion); color: #fff; text-align: center;
+  line-height: 34px; font-weight: 800; font-size: 20px; flex: none;
+  transform: translateY(6px);
+}
+.brand h1 { margin: 0; font-size: 24px; letter-spacing: .2px; }
+.brand h1 a { color: #fff; text-decoration: none; }
+.brand .tag { color: #c6d0ef; font-size: 14px; }
+nav.nav { display: flex; gap: 2px; margin-top: 14px; overflow-x: auto; }
+nav.nav a {
+  color: #dbe2f7; text-decoration: none; padding: 10px 12px;
+  font-size: 14.5px; white-space: nowrap; border-radius: 8px 8px 0 0;
+}
+nav.nav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+nav.nav a.active { background: var(--paper); color: var(--indigo); font-weight: 700; }
+
+main { padding: 28px 0 40px; }
+section { margin-bottom: 30px; }
+h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 21px; margin: 0 0 12px; }
+.sec-head p { color: var(--muted); font-size: 17px; max-width: 720px; }
+
+/* Hero */
+.hero { border-bottom: 3px solid var(--vermilion); padding-bottom: 22px; }
+.eyebrow { color: var(--vermilion); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 12.5px; margin: 0 0 8px; }
+.hero h1 { font-size: 44px; }
+.lede { font-size: 18px; color: #333b4d; max-width: 760px; }
+.hero-meta { color: var(--muted); font-size: 14px; }
+
+/* KPI cards */
+.kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+a.kpi {
+  display: block; background: var(--card); border: 1px solid var(--line);
+  border-left: 5px solid var(--vermilion); border-radius: var(--radius);
+  padding: 16px 18px; text-decoration: none; color: inherit;
+}
+a.kpi:hover { border-color: var(--indigo); }
+.kpi-value { display: block; font-size: 30px; font-weight: 800; color: var(--indigo); line-height: 1.15; }
+.kpi-label { display: block; font-weight: 700; margin-top: 2px; }
+.kpi-detail, .kpi-src { display: block; font-size: 13px; color: var(--muted); }
+.kpi-src { margin-top: 6px; font-style: italic; }
+
+/* Charts */
+.chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.chart-card, .panel {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 18px 20px;
+}
+.chart { width: 100%; height: auto; display: block; }
+.chart .grid { stroke: #e3ddcf; stroke-width: 1; }
+.chart .axis { fill: var(--muted); font-size: 12px; font-family: inherit; }
+.chart .val { fill: var(--ink); font-size: 12.5px; font-weight: 700; font-family: inherit; }
+.src { font-size: 13px; color: var(--muted); font-style: italic; margin: 10px 0 0; }
+.hint { color: var(--muted); font-size: 14px; }
+
+/* Share bars */
+.sharebars { display: grid; gap: 12px; padding-top: 6px; }
+.sharebar { display: grid; grid-template-columns: 210px 1fr 52px; align-items: center; gap: 10px; font-size: 14px; }
+.sharebar-track { background: #ece7db; border-radius: 999px; height: 14px; overflow: hidden; }
+.sharebar-fill { display: block; height: 100%; border-radius: 999px; }
+.sharebar-val { font-weight: 700; text-align: right; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 15px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { background: var(--indigo-soft); font-size: 14px; }
+table.sortable th[data-key] { cursor: pointer; }
+table.sortable th[data-key]:hover { background: #d3dcf5; }
+.fact-src { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.index-table td a { font-weight: 600; }
+
+/* Controls */
+.ctl { font-weight: 600; }
+select, input[type="search"] {
+  font: inherit; padding: 9px 12px; border: 1px solid #b9b2a0;
+  border-radius: 8px; background: #fff; color: var(--ink);
+}
+input[type="search"] { width: 100%; max-width: 480px; margin-bottom: 12px; }
+.big-read { font-size: 20px; margin: 14px 0 0; }
+.toggle { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.toggle-btn {
+  font: inherit; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--indigo); background: #fff; color: var(--indigo); font-weight: 600;
+}
+.toggle-btn.active { background: var(--indigo); color: #fff; }
+
+/* Topic cards */
+.topic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+a.topic {
+  display: block; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px 18px; text-decoration: none; color: inherit;
+}
+a.topic:hover { border-color: var(--indigo); }
+.topic-title { display: block; font-weight: 800; font-size: 17px; color: var(--indigo); }
+.topic-desc { display: block; color: var(--muted); font-size: 14px; margin: 4px 0 10px; }
+.topic-go { font-weight: 700; font-size: 14px; color: var(--vermilion); }
+
+.notes li { margin-bottom: 8px; }
+
+/* Footer */
+footer.site { border-top: 1px solid var(--line); padding: 20px 0 28px; color: var(--muted); font-size: 14px; }
+footer.site a { color: var(--muted); }
+
+/* Phone layout */
+@media (max-width: 760px) {
+  .hero h1 { font-size: 32px; }
+  h1 { font-size: 26px; }
+  .kpi-grid, .topic-grid, .chart-row { grid-template-columns: 1fr; }
+  .sharebar { grid-template-columns: 150px 1fr 48px; }
+  .fact-src { white-space: normal; }
+  nav.nav a { padding: 10px 9px; font-size: 13.5px; }
+  th, td { padding: 8px; font-size: 14px; }
+}
